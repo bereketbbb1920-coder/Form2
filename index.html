@@ -6,24 +6,26 @@
 <title>የተመዝጋቢ ምዝገባ ቅጽ</title>
 <style>
   *{box-sizing:border-box}
-  body{font-family:'Noto Sans Ethiopic','Nyala',system-ui,sans-serif;background:#f3f4f6;margin:0;padding:16px;color:#1f2937}
-  .wrap{max-width:760px;margin:0 auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-  h1{font-size:22px;margin:0 0 20px;text-align:center}
+  body{font-family:'Noto Sans Ethiopic','Nyala',system-ui,sans-serif;background:linear-gradient(135deg,#0f766e 0%,#115e59 40%,#1e3a8a 100%);background-attachment:fixed;margin:0;padding:20px 14px;color:#1f2937;min-height:100vh}
+  .wrap{max-width:780px;margin:0 auto;background:#fff;border-radius:18px;padding:0 0 28px;box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:hidden}
+  .wrap>form,.wrap>#thankyou{margin:0 28px}
+  h1{font-size:24px;margin:0 0 24px;text-align:center;color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6);padding:26px 16px}
   .sec{margin-bottom:24px}
-  .sec h3{font-size:16px;font-weight:600;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;color:#0f766e}
+  .sec h3{font-size:16px;font-weight:600;margin:0 0 14px;padding:8px 12px;border-radius:8px;background:#ecfdf5;border-left:4px solid #0f766e;color:#0f766e}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
   .full{grid-column:1/-1}
   label{display:block;font-size:13px;color:#4b5563;margin-bottom:4px}
-  input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
-  input:focus,select:focus,textarea:focus{outline:2px solid #0f766e;border-color:#0f766e}
+  input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:15px;font-family:inherit;background:#f9fafb;transition:all .15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#0f766e;background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
   .radios,.checks{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .radios label,.checks label{display:flex;align-items:center;gap:6px;font-size:14px;color:#1f2937;margin-bottom:0}
   .radios input,.checks input,.agree input{width:auto}
   .err{font-size:12px;color:#dc2626;min-height:14px;margin-top:2px}
   .agree{display:flex;align-items:flex-start;gap:8px;font-size:14px}
   .btnrow{display:flex;gap:12px;margin-top:16px}
-  button{flex:1;padding:12px;border:none;border-radius:8px;font-size:16px;font-family:inherit;cursor:pointer;background:#0f766e;color:#fff}
-  button[type=reset],#newform{background:#e5e7eb;color:#1f2937}
+  button{flex:1;padding:13px;border:none;border-radius:10px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.35)}
+  button:active{transform:translateY(1px)}
+  button[type=reset],#newform{background:#e5e7eb;color:#1f2937;box-shadow:none}
   #thankyou{display:none;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:24px;text-align:center}
   .code{font-family:ui-monospace,Consolas,monospace;font-size:34px;font-weight:600;letter-spacing:5px;background:#fff;border-radius:10px;padding:16px;margin:16px 0;border:1px dashed #0f766e}
   @media(max-width:560px){.row{grid-template-columns:1fr}}
@@ -31,7 +33,7 @@
 </head>
 <body>
 <div class="wrap">
-<h1>ፍራኦል ኢቴቻ የእርዳታ ድርጅት 0970704105</h1>
+<h1>ፍራኦል ኢቴቻ የእርዳታ ድርጅት ወኪል D,r በረከት 0970704105</h1>
 
 <form id="regform">
   <div class="sec">
@@ -51,7 +53,7 @@
       </div>
     </div>
     <div class="row">
-      <div><label for="dob">የትውልድ ቀን</label><input id="dob" type="date"></div>
+      <div><label for="dob">የትውልድ ቀን</label><input id="dob" type="text" placeholder="ለምሳሌ፡ እከ 12 / 05 / 1995"></div>
       <div><label for="pob">የትውልድ ቦታ</label><input id="pob"></div>
     </div>
     <div class="row">
@@ -209,10 +211,31 @@ form.addEventListener('submit', function(e){
   if(!valid) return;
 
   const code = Math.floor(100000 + Math.random() * 900000);
-  document.getElementById('codeval').textContent = String(code);
-  form.style.display = 'none';
-  thankyou.style.display = 'block';
-  window.scrollTo(0,0);
+  const data = { code: code };
+  form.querySelectorAll('input[id], select, textarea').forEach(function(el){
+    if (el.type !== 'checkbox') data[el.id] = el.value;
+  });
+  data.gender = genderPicked.value;
+  data.languages = Array.from(form.querySelectorAll('.checks input:checked')).map(function(el){ return el.value; }).join(', ');
+
+  const submitBtn = form.querySelector('button[type=submit]');
+  submitBtn.disabled = true;
+
+  fetch('https://formspree.io/f/mqpbgrgv', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function(res){
+    if (!res.ok) throw new Error('failed');
+    document.getElementById('codeval').textContent = String(code);
+    form.style.display = 'none';
+    thankyou.style.display = 'block';
+    window.scrollTo(0,0);
+  }).catch(function(){
+    alert('አልተላከም። እባክዎ እንደገና ይሞክር።');
+  }).finally(function(){
+    submitBtn.disabled = false;
+  });
 });
 
 document.getElementById('copybtn').addEventListener('click', function(){
