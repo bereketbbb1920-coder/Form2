@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>የተመዝጋቢ ምዝገባ ቅጽ</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:'Noto Sans Ethiopic','Nyala',system-ui,sans-serif;background:#f3f4f6;margin:0;padding:16px;color:#1f2937}
+  .wrap{max-width:760px;margin:0 auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+  h1{font-size:22px;margin:0 0 20px;text-align:center}
+  .sec{margin-bottom:24px}
+  .sec h3{font-size:16px;font-weight:600;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;color:#0f766e}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:13px;color:#4b5563;margin-bottom:4px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid #0f766e;border-color:#0f766e}
+  .radios,.checks{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .radios label,.checks label{display:flex;align-items:center;gap:6px;font-size:14px;color:#1f2937;margin-bottom:0}
+  .radios input,.checks input,.agree input{width:auto}
+  .err{font-size:12px;color:#dc2626;min-height:14px;margin-top:2px}
+  .agree{display:flex;align-items:flex-start;gap:8px;font-size:14px}
+  .btnrow{display:flex;gap:12px;margin-top:16px}
+  button{flex:1;padding:12px;border:none;border-radius:8px;font-size:16px;font-family:inherit;cursor:pointer;background:#0f766e;color:#fff}
+  button[type=reset],#newform{background:#e5e7eb;color:#1f2937}
+  #thankyou{display:none;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:24px;text-align:center}
+  .code{font-family:ui-monospace,Consolas,monospace;font-size:34px;font-weight:600;letter-spacing:5px;background:#fff;border-radius:10px;padding:16px;margin:16px 0;border:1px dashed #0f766e}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ፍራኦል ኢቴቻ የእርዳታ ድርጅት 0970704105</h1>
+
+<form id="regform">
+  <div class="sec">
+    <h3>1. የግል መረጃ</h3>
+    <div class="row">
+      <div><label for="fname">ሙሉ ስም</label><input id="fname"></div>
+      <div><label for="faname">የአባት ስም</label><input id="faname"></div>
+    </div>
+    <div class="row">
+      <div><label for="gname">የአያት ስም</label><input id="gname"></div>
+      <div>
+        <label>ጾታ</label>
+        <div class="radios">
+          <label><input type="radio" name="gender" value="ወንድ"> ወንድ</label>
+          <label><input type="radio" name="gender" value="ሴት"> ሴት</label>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="dob">የትውልድ ቀን</label><input id="dob" type="date"></div>
+      <div><label for="pob">የትውልድ ቦታ</label><input id="pob"></div>
+    </div>
+    <div class="row">
+      <div><label for="nat">ዜግነት</label><input id="nat" value="ኢትዮጵያዊ"></div>
+      <div><label for="marital">የጋብቻ ሁኔታ</label>
+        <select id="marital"><option>ያላገባ/ች</option><option>ያገባ/ች</option><option>የፈታ/ች</option><option>ባል/ሚስት የሞተበት/ባት</option></select>
+      </div>
+    </div>
+    <div class="err" id="err1"></div>
+  </div>
+
+  <div class="sec">
+    <h3>2. የመገኛ አድራሻ</h3>
+    <div class="row">
+      <div><label for="phone">ስልክ ቁጥር</label><input id="phone" type="tel"></div>
+      <div><label for="phone2">ተጨማሪ ስልክ ቁጥር</label><input id="phone2" type="tel"></div>
+    </div>
+    <div class="row">
+      <div><label for="region">ክልል</label><input id="region"></div>
+      <div><label for="city">ከተማ</label><input id="city"></div>
+    </div>
+    <div class="row">
+      <div><label for="subcity">ክፍለ ከተማ</label><input id="subcity"></div>
+      <div><label for="woreda">ወረዳ</label><input id="woreda"></div>
+    </div>
+    <div class="row">
+      <div><label for="houseno">የቤት ቁጥር</label><input id="houseno"></div>
+    </div>
+    <div class="err" id="err2"></div>
+  </div>
+
+  <div class="sec">
+    <h3>3. ትምህርት</h3>
+    <div class="row">
+      <div><label for="edulevel">የትምህርት ደረጃ</label>
+        <select id="edulevel"><option>የመጀመሪያ ደረጃ</option><option>ሁለተኛ ደረጃ</option><option>ዲፕሎማ</option><option>ባችለር ዲግሪ</option><option>ማስተርስ ዲግሪ</option><option>ዶክትሬት</option></select>
+      </div>
+      <div><label for="institution">የተማሩበት ተቋም</label><input id="institution"></div>
+    </div>
+    <div class="row">
+      <div><label for="field">የትምህርት ዘርፍ</label><input id="field"></div>
+      <div><label for="gradyear">የተመረቁበት ዓመት</label><input id="gradyear" type="number" min="1950" max="2030"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>4. ሥራ</h3>
+    <div class="row">
+      <div><label for="jobstatus">የሥራ ሁኔታ</label>
+        <select id="jobstatus"><option>ተቀጣሪ</option><option>ራስ ሰራተኛ</option><option>ሥራ አጥ</option><option>ተማሪ</option></select>
+      </div>
+      <div><label for="workplace">የሥራ ቦታ</label><input id="workplace"></div>
+    </div>
+    <div class="row">
+      <div><label for="jobtitle">የሥራ መደብ</label><input id="jobtitle"></div>
+      <div><label for="exp">የልምድ ዓመታት</label><input id="exp" type="number" min="0"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>5. ቋንቋ እና ክህሎት</h3>
+    <label>ቋንቋዎች</label>
+    <div class="checks" style="margin-bottom:12px">
+      <label><input type="checkbox" value="አማርኛ"> አማርኛ</label>
+      <label><input type="checkbox" value="እንግሊዝኛ"> እንግሊዝኛ</label>
+      <label><input type="checkbox" value="ኦሮምኛ"> ኦሮምኛ</label>
+      <label><input type="checkbox" value="ትግርኛ"> ትግርኛ</label>
+      <label><input type="checkbox" value="ሱማልኛ"> ሱማልኛ</label>
+    </div>
+    <div class="row">
+      <div><label for="computer">የኮምፒውተር ክህሎት</label>
+        <select id="computer"><option>መሠረታዊ</option><option>መካከለኛ</option><option>ከፍተኛ</option><option>የለም</option></select>
+      </div>
+      <div><label for="skills">ልዩ ክህሎቶች</label><input id="skills"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>6. የአደጋ ጊዜ ተጠሪ</h3>
+    <div class="row">
+      <div><label for="ecname">ስም</label><input id="ecname"></div>
+      <div><label for="ecrel">ግንኙነት</label><input id="ecrel"></div>
+    </div>
+    <div class="row">
+      <div><label for="ecphone">ስልክ ቁጥር</label><input id="ecphone" type="tel"></div>
+    </div>
+    <div class="err" id="err6"></div>
+  </div>
+
+  <div class="sec">
+    <h3>7. ተጨማሪ</h3>
+    <div class="row full">
+      <div><label for="heard">እንዴት ሰሙን</label>
+        <select id="heard"><option>ከጓደኛ</option><option>ማህበራዊ ሚዲያ</option><option>ማስታወቂያ</option><option>ሌላ</option></select>
+      </div>
+    </div>
+    <div class="row full">
+      <div><label for="comment">አስተያየት</label><textarea id="comment" rows="3"></textarea></div>
+    </div>
+    <div class="agree">
+      <input type="checkbox" id="agree">
+      <label for="agree">ውሎችን እና ሁኔታዎችን ተስማምቻለሁ</label>
+    </div>
+    <div class="err" id="err7"></div>
+  </div>
+
+  <div class="btnrow">
+    <button type="submit">ላክ</button>
+    <button type="reset">አጥፋ</button>
+  </div>
+</form>
+
+<div id="thankyou">
+  <p style="font-size:20px;font-weight:600;margin:0">✅ ምዝገባዎ ተሳክቷል</p>
+  <p style="font-size:14px;color:#4b5563;margin:8px 0 0">የማረጋገጫ ኮድዎ</p>
+  <div class="code" id="codeval">000000</div>
+  <p style="font-size:13px;color:#4b5563">ይህን ኮድ በጥንቃቄ ያስቀምጡ፤ ለወደፊት ማረጋገጫ ያስፈልጋል።</p>
+  <div class="btnrow">
+    <button type="button" id="copybtn">ኮዱን ቅዳ</button>
+    <button type="button" id="newform">አዲስ ፎርም ሙላ</button>
+  </div>
+</div>
+</div>
+
+<script>
+const form = document.getElementById('regform');
+const thankyou = document.getElementById('thankyou');
+function setErr(id, msg){ document.getElementById(id).textContent = msg; }
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  let valid = true;
+  setErr('err1',''); setErr('err2',''); setErr('err6',''); setErr('err7','');
+
+  const fname = document.getElementById('fname').value.trim();
+  const faname = document.getElementById('faname').value.trim();
+  const dob = document.getElementById('dob').value;
+  const genderPicked = document.querySelector('input[name="gender"]:checked');
+  if(!fname || !faname || !dob || !genderPicked){
+    setErr('err1','እባክዎ ሁሉንም አስፈላጊ መስኮች ይሙሉ');
+    valid = false;
+  }
+  if(!document.getElementById('phone').value.trim()){
+    setErr('err2','እባክዎ ስልክ ቁጥር ያስገቡ');
+    valid = false;
+  }
+  if(!document.getElementById('ecname').value.trim() || !document.getElementById('ecphone').value.trim()){
+    setErr('err6','እባክዎ የአደጋ ጊዜ ተጠሪ መረጃ ያስገቡ');
+    valid = false;
+  }
+  if(!document.getElementById('agree').checked){
+    setErr('err7','እባክዎ ከውሎቹ ጋር ይስማሙ');
+    valid = false;
+  }
+  if(!valid) return;
+
+  const code = Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('codeval').textContent = String(code);
+  form.style.display = 'none';
+  thankyou.style.display = 'block';
+  window.scrollTo(0,0);
+});
+
+document.getElementById('copybtn').addEventListener('click', function(){
+  const code = document.getElementById('codeval').textContent;
+  navigator.clipboard.writeText(code).then(function(){
+    const btn = document.getElementById('copybtn');
+    const orig = btn.textContent;
+    btn.textContent = 'ተቀድቷል';
+    setTimeout(function(){ btn.textContent = orig; }, 1500);
+  });
+});
+
+document.getElementById('newform').addEventListener('click', function(){
+  form.reset();
+  form.style.display = 'block';
+  thankyou.style.display = 'none';
+});
+</script>
+</body>
+</html>
